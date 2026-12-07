@@ -1,0 +1,1430 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarbonIQ — Industrial Carbon Reduction &amp; Decision Simulator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy-rail': '#2C1E16',
+        'navy-rail-hover': '#3E2B20',
+        'emerald-accent': '#7C4D2B',
+        'emerald-tint': '#F5EDE2',
+        'emerald-border': '#D8C3AA',
+        'success': '#6B5335',
+        'on-success': '#FFFFFF',
+        'warning': '#A16207',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#2C1E16',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4A3326',
+        'light-on-primary-container': '#EDE0D4',
+        'light-secondary': '#7C4D2B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EDE0D4',
+        'light-on-secondary-container': '#4A2E19',
+        'light-tertiary': '#9A5B25',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7E6D4',
+        'light-on-tertiary-container': '#5C3310',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7F1E8',
+        'light-on-background': '#241912',
+        'light-surface': '#F7F1E8',
+        'light-surface-dim': '#E5D7C6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFE5D8',
+        'light-surface-container': '#E7DAC9',
+        'light-surface-container-high': '#DECDB9',
+        'light-surface-container-highest': '#D5C1AA',
+        'light-on-surface': '#241912',
+        'light-surface-variant': '#E5D7C6',
+        'light-on-surface-variant': '#5C493B',
+        'light-outline': '#826E5E',
+        'light-outline-variant': '#D2C2AE',
+        'light-inverse-surface': '#3E2B20',
+        'light-inverse-on-surface': '#F7F1E8',
+        'light-inverse-primary': '#D8C3AA',
+        'dark-primary': '#B7CCB5',
+        'dark-on-primary': '#233524',
+        'dark-primary-container': '#2C3E2D',
+        'dark-on-primary-container': '#D3E8D0',
+        'dark-secondary': '#ADD198',
+        'dark-on-secondary': '#1B370E',
+        'dark-secondary-container': '#355327',
+        'dark-on-secondary-container': '#D7FCBF',
+        'dark-tertiary': '#FFB688',
+        'dark-on-tertiary': '#512400',
+        'dark-tertiary-container': '#5F2B00',
+        'dark-on-tertiary-container': '#FFDBC7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130C',
+        'dark-on-background': '#EAE1D5',
+        'dark-surface': '#16130C',
+        'dark-surface-dim': '#16130C',
+        'dark-surface-bright': '#3D3930',
+        'dark-surface-container-lowest': '#110E07',
+        'dark-surface-container-low': '#1F1B14',
+        'dark-surface-container': '#231F17',
+        'dark-surface-container-high': '#2E2921',
+        'dark-surface-container-highest': '#39342C',
+        'dark-on-surface': '#EAE1D5',
+        'dark-surface-variant': '#434842',
+        'dark-on-surface-variant': '#C3C8C0',
+        'dark-outline': '#8D928B',
+        'dark-outline-variant': '#434842',
+        'dark-inverse-surface': '#EAE1D5',
+        'dark-inverse-on-surface': '#343027',
+        'dark-inverse-primary': '#506350',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'chart-update': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'chart-update': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'chart-update': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    input[type="range"].carbon-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E5D7C6;
+      outline: none;
+    }
+    input[type="range"].carbon-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #7C4D2B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(44, 30, 22, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"].carbon-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #7C4D2B;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 1px 3px rgba(44, 30, 22, 0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Botanical Background Plants -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+      <!-- Top-right botanical fern/monstera silhouette -->
+      <svg viewBox="0 0 360 360" class="absolute -top-8 -right-8 w-80 h-80 text-light-secondary opacity-15" fill="currentColor">
+        <path d="M310 20c-45 12-92 42-122 82-22 29-34 64-38 98 22-18 48-30 76-34-18 14-36 30-50 48 28-6 58-4 86 6-34 12-66 32-92 58 26-2 54 6 76 22-42 6-84 26-114 58h38c38-42 88-74 140-88-18-18-32-38-40-62 24 8 46 22 64 40-10-34-10-72 2-104 12 24 18 52 16 80 14-28 18-62 12-94-2 32-12 62-28 88 4-36 2-74-10-108-4 32-16 62-34 88 2-30-4-60-18-88z"></path>
+      </svg>
+      <!-- Bottom-left leafy branch silhouette -->
+      <svg viewBox="0 0 320 320" class="absolute bottom-0 left-64 w-72 h-72 text-light-secondary opacity-10 hidden lg:block" fill="currentColor">
+        <path d="M40 310c12-52 38-100 76-138 30-30 68-52 110-62-26-12-56-16-86-10 22-20 50-32 80-36-32-12-68-8-98 10 14-26 36-48 64-62-34 4-66 20-90 46 6-26 20-52 40-72-28 16-50 42-62 72-8-24-8-50-2-76-18 28-24 62-18 96-14-18-24-40-26-64-10 34-6 72 12 104-12-12-22-28-28-44-4 42 8 84 28 130z"></path>
+      </svg>
+      <!-- Mid-right trailing leaf cluster -->
+      <svg viewBox="0 0 240 240" class="absolute top-1/2 -right-6 w-64 h-64 text-light-primary opacity-10" fill="currentColor">
+        <path d="M210 30c-36 10-68 34-88 66-14 22-22 48-24 74 22-14 48-22 74-20-20 14-38 30-52 50 28-6 58 2 82 18-36 4-72 18-100 42h44c26-24 58-42 94-50-16-18-28-40-34-64 18 10 34 24 46 42-4-34 4-70 20-100-18 24-42 42-70 52 14-28 18-60 8-90-8 24-22 46-40 62 16-24 28-52 40-82z"></path>
+      </svg>
+    </div>
+
+    <!-- Mobile / Tablet Header -->
+    <header class="lg:hidden sticky top-0 z-30 bg-navy-rail text-light-on-primary px-gutter-md py-3 flex items-center justify-between border-b border-light-primary-container">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-emerald-accent text-light-on-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">eco</span>
+        </span>
+        <div>
+          <span class="font-headline text-title-lg text-light-on-primary block">CarbonIQ</span>
+          <span class="font-label text-label-sm text-light-on-primary-container block">Industrial Carbon Intelligence</span>
+        </div>
+      </div>
+      <button id="mobileMenuBtn" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded bg-navy-rail-hover text-light-on-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobileBackdrop" class="hidden fixed inset-0 z-40 bg-light-primary/60 lg:hidden"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebarNav" class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 bg-navy-rail text-light-on-primary min-h-[1024px] justify-between fixed lg:sticky top-0 left-0 z-50 w-64 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-emerald-accent text-light-on-secondary shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <span class="font-headline text-headline-sm text-light-on-primary block">CarbonIQ</span>
+              <span class="font-label text-label-sm text-light-on-primary-container block">Sustainability OS</span>
+            </div>
+          </div>
+          <button id="closeMobileMenuBtn" type="button" aria-label="Close navigation menu" class="lg:hidden text-light-on-primary-container hover:text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard-top" data-nav="dashboard" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-navy-rail-hover text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-emerald-accent" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#carbon-scanner" data-nav="scanner" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+            <span>Carbon Scanner</span>
+          </a>
+          <a href="#emission-hotspots" data-nav="hotspots" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">donut_large</span>
+            <span>Emission Hotspots</span>
+          </a>
+          <a href="#what-if-simulator" data-nav="simulator" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">tune</span>
+            <span>What-If Simulator</span>
+          </a>
+          <a href="#smart-planner" data-nav="planner" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lightbulb</span>
+            <span>Smart Planner</span>
+          </a>
+          <a href="#future-predictor" data-nav="predictor" class="nav-item flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">show_chart</span>
+            <span>Future Predictor</span>
+          </a>
+          <button type="button" id="navReportsBtn" class="nav-item w-full text-left flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">summarize</span>
+            <span>Reports</span>
+          </button>
+          <button type="button" id="navSettingsBtn" class="nav-item w-full text-left flex items-center gap-gutter-sm px-3 py-2.5 rounded text-light-on-primary-container hover:bg-navy-rail-hover hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer: Facility Profile & Score -->
+      <div class="p-gutter-lg border-t border-light-primary-container flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-primary-container">Facility Mode</span>
+          <span id="sidebarDemoBadge" class="px-2 py-0.5 rounded-full bg-emerald-accent/20 text-dark-secondary font-label text-label-sm">Demo Data</span>
+        </div>
+        <p class="font-title text-title-md text-light-on-primary" id="facilityNameDisplay">Apex Precision Mfg. Plant</p>
+        <p class="font-body text-body-sm text-light-on-primary-container">Scope 1, 2 &amp; Freight Baseline</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="dashboard-top" class="relative z-10 flex-1 min-w-0 p-gutter-md md:p-gutter-lg xl:p-gutter-xl max-w-7xl mx-auto w-full flex flex-col gap-section">
+
+      <!-- Top Utility Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-accent" role="status" aria-label="Live simulation active"></span>
+          <span class="font-label text-label-md text-light-on-surface-variant">Active Facility:</span>
+          <span class="font-title text-title-md text-light-on-surface" id="headerFacilityLabel">Apex Precision Mfg. Plant</span>
+          <span id="dataModeBadge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+            <span data-design-text-token="label-sm">Demo Data</span>
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="resetDemoBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span>Reset Demo Values</span>
+          </button>
+          <button id="openReportModalBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+            <span class="material-symbols-outlined text-title-lg text-emerald-accent" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Generate Carbon Report</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Welcome Hero Section -->
+      <section class="relative overflow-hidden bg-gradient-to-br from-navy-rail via-navy-rail to-light-primary-container text-light-on-primary rounded-xl p-gutter-lg md:p-gutter-xl shadow-md grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+        <!-- Subtle Hero Leaf Watermark -->
+        <svg viewBox="0 0 240 240" class="pointer-events-none absolute -right-10 -bottom-10 w-64 h-64 text-dark-secondary opacity-10" fill="currentColor" aria-hidden="true">
+          <path d="M210 30c-36 10-68 34-88 66-14 22-22 48-24 74 22-14 48-22 74-20-20 14-38 30-52 50 28-6 58 2 82 18-36 4-72 18-100 42h44c26-24 58-42 94-50-16-18-28-40-34-64 18 10 34 24 46 42-4-34 4-70 20-100-18 24-42 42-70 52 14-28 18-60 8-90-8 24-22 46-40 62 16-24 28-52 40-82z"></path>
+        </svg>
+
+        <div class="relative z-10 lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-navy-rail-hover/80 border border-dark-secondary/30">
+            <span class="material-symbols-outlined text-body-md text-dark-secondary" aria-hidden="true">verified</span>
+            <span class="font-label text-label-sm text-light-on-primary-container">Rule-Based Industrial Carbon Simulator</span>
+          </div>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+            Make Every Industrial Decision Greener.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-primary-container max-w-prose text-pretty">
+            Measure your emissions. Discover hidden hotspots. Build a cleaner industrial future.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="#carbon-scanner" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg shadow-sm hover:bg-light-on-secondary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+              <span data-design-text-token="label-lg">Analyse My Industry</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#what-if-simulator" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded border border-light-on-primary-container/30 text-light-on-primary font-label text-label-lg hover:bg-navy-rail-hover transition-colors duration-state-change">
+              <span>Run What-If Simulator</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Industrial Sustainability Score Card inside Hero with Radial Gauge -->
+        <div class="relative z-10 lg:col-span-4 bg-navy-rail-hover/90 border border-light-on-primary-container/20 rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-title text-title-md text-light-on-primary">Industrial Sustainability Score</span>
+            <span id="sustainabilityScoreTier" class="px-2.5 py-0.5 rounded-full bg-emerald-accent/30 text-dark-secondary font-label text-label-sm">Transitioning</span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <div class="relative w-24 h-24 shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90" aria-hidden="true">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#2C1E16" stroke-width="10"></circle>
+                <circle id="sustainabilityScoreRing" cx="50" cy="50" r="40" fill="none" stroke="#D8C3AA" stroke-width="10" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="95.5"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="sustainabilityScoreValue" class="font-display text-headline-md text-dark-secondary tabular-nums">62</span>
+                <span class="font-mono text-mono-sm text-light-on-primary-container">/ 100</span>
+              </div>
+            </div>
+            <p id="sustainabilityScoreExplain" class="font-body text-body-sm text-light-on-primary-container text-pretty">
+              Derived from emission intensity, active reduction actions, and What-If readiness.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carbon Overview KPI Cards -->
+      <section aria-labelledby="overview-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 id="overview-heading" class="font-headline text-headline-md text-light-on-surface">Monthly Carbon Overview</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Preloaded industrial baseline metrics labeled as Demo Data until recalculated.</p>
+          </div>
+          <span id="kpiStatusTag" class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap">Demo Data Active</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- KPI 1 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Total Monthly CO₂</h3>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">co2</span>
+              </span>
+            </header>
+            <div>
+              <p id="kpiTotalCo2" class="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="headline-md">10,360 kg</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">kg CO₂e · Demo data</p>
+            </div>
+          </article>
+
+          <!-- KPI 2 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Electricity Usage</h3>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container-low text-light-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+              </span>
+            </header>
+            <div>
+              <p id="kpiElectricity" class="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="headline-md">10,000 kWh</p>
+              <p id="kpiElectricityCo2" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">8,200 kg CO₂e · Demo data</p>
+            </div>
+          </article>
+
+          <!-- KPI 3 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Fuel Consumption</h3>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-warning-container text-on-warning-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_gas_station</span>
+              </span>
+            </header>
+            <div>
+              <p id="kpiFuel" class="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="headline-md">500 L</p>
+              <p id="kpiFuelCo2" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">1,340 kg CO₂e · Demo data</p>
+            </div>
+          </article>
+
+          <!-- KPI 4 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface-variant" data-design-text-token="title-md">Transport Emissions</h3>
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-tertiary-container text-light-on-tertiary-container">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+              </span>
+            </header>
+            <div>
+              <p id="kpiTransportCo2" class="font-headline text-headline-md text-light-on-surface tabular-nums whitespace-nowrap" data-design-text-token="headline-md">420 kg</p>
+              <p id="kpiTransportDist" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">2,000 km · Demo data</p>
+            </div>
+          </article>
+
+          <!-- KPI 5 -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-emerald-border rounded-lg p-gutter-lg shadow-sm hover:shadow-md transition-shadow duration-state-change flex flex-col justify-between gap-gutter-md h-full sm:col-span-2 lg:col-span-2">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-secondary-container" data-design-text-token="title-md">Estimated Monthly Carbon Reduction Potential</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm whitespace-nowrap">Simulated Target</span>
+            </header>
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
+              <div>
+                <p id="kpiReductionPotential" class="font-headline text-headline-lg text-light-secondary tabular-nums whitespace-nowrap" data-design-text-token="headline-lg">-1,946 kg</p>
+                <p id="kpiReductionPct" class="font-body text-body-sm text-light-on-secondary-container tabular-nums" data-design-text-token="body-sm">18.8% simulated savings from active What-If scenario</p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-emerald-tint text-light-on-secondary-container font-mono text-mono-sm tabular-nums">
+                <span class="material-symbols-outlined text-title-md text-light-secondary" aria-hidden="true">trending_down</span>
+                <span>Annualized impact ready</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Feature 1 & Feature 2: Carbon Footprint Scanner + Emission Hotspot Detector -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Feature 1: Carbon Footprint Scanner -->
+        <div id="carbon-scanner" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-light-on-surface">Carbon Footprint Scanner</h2>
+              <span class="material-symbols-outlined text-headline-md text-emerald-accent" aria-hidden="true">qr_code_scanner</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Enter monthly operational activity to compute CO₂e using documented emission-factor assumptions.
+            </p>
+          </div>
+
+          <form id="scannerForm" class="flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Monthly Electricity Consumption (kWh)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-title-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">bolt</span>
+                <input id="inputElectricity" type="number" min="0" step="100" value="10000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2 font-mono text-mono-md text-light-on-surface focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/20 focus:outline-none">
+              </div>
+              <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Assumption: 0.82 kg CO₂e / kWh (industrial grid avg.)</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Monthly Diesel (litres)</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">local_gas_station</span>
+                  <input id="inputDiesel" type="number" min="0" step="10" value="500" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2 font-mono text-mono-md text-light-on-surface focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/20 focus:outline-none">
+                </div>
+                <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2.68 kg CO₂e / L</span>
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Monthly Petrol (litres)</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">ev_station</span>
+                  <input id="inputPetrol" type="number" min="0" step="10" value="0" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2 font-mono text-mono-md text-light-on-surface focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/20 focus:outline-none">
+                </div>
+                <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2.31 kg CO₂e / L</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Transportation (km)</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">local_shipping</span>
+                  <input id="inputTransport" type="number" min="0" step="50" value="2000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2 font-mono text-mono-md text-light-on-surface focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/20 focus:outline-none">
+                </div>
+                <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">0.21 kg CO₂e / km</span>
+              </label>
+
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Production (units/mo)</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-lg text-light-outline absolute left-3 pointer-events-none" aria-hidden="true">precision_manufacturing</span>
+                  <input id="inputProduction" type="number" min="0" step="100" value="5000" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-2 font-mono text-mono-md text-light-on-surface focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/20 focus:outline-none">
+                </div>
+                <span class="text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">0.08 kg CO₂e / unit</span>
+              </label>
+            </div>
+
+            <button id="calculateBtn" data-component-id="button-primary-navy" data-component-type="button" data-component-variant="secondary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-accent">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calculate</span>
+              <span data-design-text-token="label-lg">Calculate Carbon Footprint</span>
+            </button>
+          </form>
+
+          <!-- Scanner Output Summary -->
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs border border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant">Calculated Monthly Footprint</span>
+              <span id="scannerIntensity" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">2.07 kg CO₂e / unit</span>
+            </div>
+            <p id="scannerResultTotal" class="font-headline text-headline-md text-light-on-surface tabular-nums">10,360 kg CO₂e / month</p>
+          </div>
+        </div>
+
+        <!-- Feature 2: Emission Hotspot Detector -->
+        <div id="emission-hotspots" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Emission Hotspot Detector</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Activity-level breakdown highlighting the largest source of industrial emissions.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">Live Hotspot Analysis</span>
+          </div>
+
+          <!-- Highlighted Hotspot Insight Banner -->
+          <div id="hotspotInsightBanner" class="rounded-md bg-emerald-tint border border-emerald-border p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-sm text-emerald-accent shrink-0" aria-hidden="true">warning</span>
+            <div>
+              <p id="hotspotInsightTitle" class="font-title text-title-md text-light-on-secondary-container">
+                Electricity consumption is your biggest emission hotspot.
+              </p>
+              <p id="hotspotInsightDetail" class="font-body text-body-sm text-light-on-secondary-container tabular-nums">
+                Accounts for 8,200 kg CO₂e (79.2% of total monthly emissions). Prioritizing grid efficiency yields the fastest drop.
+              </p>
+            </div>
+          </div>
+
+          <!-- Donut + Horizontal Bar Charts -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+            <!-- Donut Chart -->
+            <div class="md:col-span-5 flex flex-col items-center justify-center gap-gutter-sm">
+              <div class="relative w-48 h-48 flex items-center justify-center">
+                <svg id="hotspotDonutSvg" viewBox="0 0 180 180" class="w-full h-full -rotate-90" aria-label="Emission hotspot donut chart">
+                  <circle cx="90" cy="90" r="68" fill="none" stroke="#E2E8F0" stroke-width="22"></circle>
+                  <g id="hotspotDonutSegments"></g>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                  <span class="font-label text-label-sm text-light-on-surface-variant">Top Source</span>
+                  <span id="donutCenterPct" class="font-headline text-headline-md text-light-on-surface tabular-nums">79.2%</span>
+                  <span id="donutCenterLabel" class="font-label text-label-sm text-light-secondary">Electricity</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Horizontal Bar Chart -->
+            <div class="md:col-span-7 flex flex-col gap-gutter-md" id="hotspotBarsContainer">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <!-- Documented Factors Disclosure -->
+          <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">Factors: Elec 0.82/kWh · Diesel 2.68/L · Petrol 2.31/L · Freight 0.21/km · Prod 0.08/unit</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature 3: What-If Carbon Simulator -->
+      <section id="what-if-simulator" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">What-If Carbon Simulator</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Adjust operational reduction sliders to model instant CO₂e savings before committing capital.
+            </p>
+          </div>
+          <div class="px-3 py-1.5 rounded-md bg-emerald-tint border border-emerald-border">
+            <p id="whatIfPromptText" class="font-title text-title-md text-light-on-secondary-container tabular-nums">
+              What happens if your factory reduces electricity consumption by 20%?
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Sliders Column -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <!-- Slider 1: Electricity -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="sliderElectricity" class="font-label text-label-lg text-light-on-surface">Electricity Reduction</label>
+                <span id="sliderElectricityVal" class="font-mono text-mono-md text-light-secondary font-bold tabular-nums">20%</span>
+              </div>
+              <input id="sliderElectricity" type="range" min="0" max="60" value="20" class="carbon-slider w-full">
+              <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                <span>0%</span>
+                <span id="sliderElectricitySaved" class="tabular-nums">-1,640 kg CO₂e/mo</span>
+                <span>60%</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Fuel -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="sliderFuel" class="font-label text-label-lg text-light-on-surface">Fuel (Diesel &amp; Petrol) Reduction</label>
+                <span id="sliderFuelVal" class="font-mono text-mono-md text-light-secondary font-bold tabular-nums">15%</span>
+              </div>
+              <input id="sliderFuel" type="range" min="0" max="60" value="15" class="carbon-slider w-full">
+              <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                <span>0%</span>
+                <span id="sliderFuelSaved" class="tabular-nums">-201 kg CO₂e/mo</span>
+                <span>60%</span>
+              </div>
+            </div>
+
+            <!-- Slider 3: Transport -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="sliderTransport" class="font-label text-label-lg text-light-on-surface">Transportation Emission Reduction</label>
+                <span id="sliderTransportVal" class="font-mono text-mono-md text-light-secondary font-bold tabular-nums">25%</span>
+              </div>
+              <input id="sliderTransport" type="range" min="0" max="60" value="25" class="carbon-slider w-full">
+              <div class="flex justify-between font-mono text-mono-sm text-light-on-surface-variant">
+                <span>0%</span>
+                <span id="sliderTransportSaved" class="tabular-nums">-105 kg CO₂e/mo</span>
+                <span>60%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Results & Comparison Chart -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+              <div class="rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">Current Emissions</span>
+                <span id="simCurrentTotal" class="font-headline text-headline-sm text-light-on-surface tabular-nums">10,360 kg</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant">
+                <span class="font-label text-label-sm text-light-on-surface-variant block">New Emissions</span>
+                <span id="simNewTotal" class="font-headline text-headline-sm text-light-primary tabular-nums">8,414 kg</span>
+              </div>
+              <div class="rounded-md bg-emerald-tint p-gutter-md border border-emerald-border">
+                <span class="font-label text-label-sm text-light-on-secondary-container block">Total CO₂e Saved</span>
+                <span id="simSavedTotal" class="font-headline text-headline-sm text-light-on-secondary-container tabular-nums">1,946 kg</span>
+              </div>
+              <div class="rounded-md bg-emerald-tint p-gutter-md border border-emerald-border">
+                <span class="font-label text-label-sm text-light-on-secondary-container block">Reduction %</span>
+                <span id="simSavedPct" class="font-headline text-headline-sm text-light-on-secondary-container tabular-nums">18.8%</span>
+              </div>
+            </div>
+
+            <!-- Comparison Bar Chart -->
+            <div class="rounded-md border border-light-outline-variant p-gutter-md bg-light-surface-container-lowest">
+              <div class="flex items-center justify-between mb-gutter-md">
+                <span class="font-title text-title-md text-light-on-surface">Current vs. Proposed Scenario (kg CO₂e/mo)</span>
+                <div class="flex items-center gap-gutter-md font-label text-label-sm">
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span>Current</span>
+                  <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-accent inline-block"></span>Proposed</span>
+                </div>
+              </div>
+              <div id="simComparisonChart" class="flex flex-col gap-gutter-md">
+                <!-- Populated dynamically by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature 4: Smart Carbon Reduction Planner + Green Action Tracker -->
+      <section id="smart-planner" class="flex flex-col gap-gutter-md">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Smart Carbon Reduction Planner &amp; Action Tracker</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Transparent rule-based recommendations derived from your facility&#39;s entered consumption profile.
+              </p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter recommendations">
+              <button type="button" data-filter="all" class="planner-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">All Actions</button>
+              <button type="button" data-filter="low-cost" class="planner-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Low Cost</button>
+              <button type="button" data-filter="quick-wins" class="planner-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Quick Wins</button>
+              <button type="button" data-filter="max-reduction" class="planner-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">Maximum Reduction</button>
+            </div>
+          </div>
+
+          <!-- Green Action Tracker Progress Bar -->
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">task_alt</span>
+                <span class="font-title text-title-md text-light-on-surface">Green Action Tracker Progress</span>
+              </div>
+              <span id="trackerSummaryText" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1 Completed · 2 In Progress · 3 Not Started (33% Complete)</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="trackerProgressBar" class="h-full rounded-full bg-emerald-accent transition-all duration-chart-update" style="width: 33%;"></div>
+            </div>
+          </div>
+
+          <!-- Recommendation Cards Grid -->
+          <div id="plannerCardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Feature 5: Carbon Future Predictor -->
+      <section id="future-predictor" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Carbon Future Predictor</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Illustrative trajectory comparing Current Path, Improvement Path, and Green Future.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded border border-light-outline-variant">
+            <button type="button" id="horizon6Btn" class="px-3 py-1 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm">6 Months</button>
+            <button type="button" id="horizon12Btn" class="px-3 py-1 rounded text-light-on-surface-variant font-label text-label-md">12 Months</button>
+          </div>
+        </div>
+
+        <!-- Clean Energy Future Visual Banner -->
+        <div class="relative overflow-hidden rounded-lg h-36 border border-light-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFVX06x0BfJY95nhEPq3NXIFuT2pepMCofe29EeWwAv3PuRE6nTjZ_OQ_gZb13U0FL_QvZDHmRT4q0P7Rfd2Uq7RqjKvzTvRKyHGkK3ZTuOBqaDeuN1InFcjhvMd9h8cSpu73VKD_LyIKCqYFUe2MGEv4Xeq0K7XoiXbXCJr6ruF9t8Q1wWNORHUf4f5dvfsPALz22ox74d9UOosmanIxoiH5RYf5WTpIVtv5Vq0f__Zn2YAyw-KuvwmczXx3j" alt="Wind turbines and solar panels beside a modern industrial campus at sunset" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-rail/80 via-navy-rail/25 to-transparent flex items-end p-gutter-md">
+            <span class="font-label text-label-md text-light-on-primary">Decarbonization Horizon · Comparing Baseline, Efficiency &amp; Renewable Pathways</span>
+          </div>
+        </div>
+
+        <!-- Scenario Summary Strip -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-full bg-light-outline inline-block"></span>
+              <span class="font-title text-title-md text-light-on-surface">Current Path</span>
+            </div>
+            <p id="futureCurrentEnd" class="font-headline text-headline-sm text-light-on-surface tabular-nums">10,360 kg/mo</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Emissions continue at current baseline.</p>
+          </div>
+
+          <div class="rounded-md border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-full bg-light-tertiary inline-block"></span>
+              <span class="font-title text-title-md text-light-on-surface">Improvement Path</span>
+            </div>
+            <p id="futureImproveEnd" class="font-headline text-headline-sm text-light-on-tertiary-container tabular-nums">8,414 kg/mo</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Applies What-If simulated efficiency gains.</p>
+          </div>
+
+          <div class="rounded-md border border-emerald-border bg-emerald-tint p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="w-3 h-3 rounded-full bg-emerald-accent inline-block"></span>
+              <span class="font-title text-title-md text-light-on-secondary-container">Green Future</span>
+            </div>
+            <p id="futureGreenEnd" class="font-headline text-headline-sm text-light-on-secondary-container tabular-nums">5,698 kg/mo</p>
+            <p class="font-body text-body-sm text-light-on-secondary-container">Ambitious renewables + process optimization.</p>
+          </div>
+        </div>
+
+        <!-- Line Chart SVG -->
+        <div class="w-full overflow-x-auto">
+          <svg id="futureLineChart" viewBox="0 0 840 280" class="w-full min-w-[540px] h-64" aria-label="Carbon Future Predictor line chart">
+            <!-- Populated dynamically by JS -->
+          </svg>
+        </div>
+
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Note: All forecasts are illustrative projections based on stated emission-factor assumptions and selected reduction scenarios, not guaranteed predictions.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Carbon Report Modal -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 bg-light-primary/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-2xl w-full max-h-[921px] overflow-y-auto p-gutter-lg shadow-lg flex flex-col gap-gutter-md" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">summarize</span>
+          <h2 id="reportModalTitle" class="font-headline text-headline-md text-light-on-surface">CarbonIQ Executive Carbon Report</h2>
+        </div>
+        <button id="closeReportModalBtn" type="button" aria-label="Close report modal" class="w-9 h-9 rounded hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div id="reportModalBody" class="flex flex-col gap-gutter-md text-body-md text-light-on-surface">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <span class="font-body text-body-sm text-light-on-surface-variant">Use the canvas Export toolbar for ZIP or Figma export.</span>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="copyReportBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg hover:bg-light-on-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            <span id="copyReportBtnLabel">Copy Report Summary</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-light-primary/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-lg w-full p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+        <h2 id="settingsModalTitle" class="font-headline text-headline-md text-light-on-surface">Facility &amp; Emission Factor Settings</h2>
+        <button id="closeSettingsModalBtn" type="button" aria-label="Close settings modal" class="w-9 h-9 rounded hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface">Facility Name</span>
+          <input id="settingsFacilityInput" type="text" value="Apex Precision Mfg. Plant" class="rounded border border-light-outline-variant px-gutter-md py-2 font-body text-body-md text-light-on-surface focus:border-emerald-accent focus:ring-2 focus:ring-emerald-accent/20 focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+        </label>
+        <div class="rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface">Documented Emission Factor Assumptions</span>
+          <ul class="font-mono text-mono-sm text-light-on-surface-variant flex flex-col gap-1">
+            <li>Electricity Grid: 0.82 kg CO₂e / kWh</li>
+            <li>Diesel Combustion: 2.68 kg CO₂e / litre</li>
+            <li>Petrol Combustion: 2.31 kg CO₂e / litre</li>
+            <li>Freight Transport: 0.21 kg CO₂e / km</li>
+            <li>Production Process: 0.08 kg CO₂e / unit</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <button id="saveSettingsBtn" type="button" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Save Facility Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FACTORS = {
+        electricity: 0.82,
+        diesel: 2.68,
+        petrol: 2.31,
+        transport: 0.21,
+        production: 0.08
+      };
+
+      const DEMO_DEFAULTS = {
+        electricity: 10000,
+        diesel: 500,
+        petrol: 0,
+        transport: 2000,
+        production: 5000
+      };
+
+      const state = {
+        isDemo: true,
+        facilityName: 'Apex Precision Mfg. Plant',
+        inputs: { ...DEMO_DEFAULTS },
+        sliders: { electricity: 20, fuel: 15, transport: 25 },
+        horizonMonths: 6,
+        plannerFilter: 'all',
+        actionStatuses: {
+          led: 'Completed',
+          solar: 'In Progress',
+          machinery: 'In Progress',
+          routes: 'Not Started',
+          fuel: 'Not Started',
+          waste: 'Not Started'
+        }
+      };
+
+      const fmt = (n) => Math.round(n).toLocaleString('en-US');
+
+      function computeEmissions() {
+        const e = state.inputs.electricity * FACTORS.electricity;
+        const d = state.inputs.diesel * FACTORS.diesel;
+        const p = state.inputs.petrol * FACTORS.petrol;
+        const fuel = d + p;
+        const t = state.inputs.transport * FACTORS.transport;
+        const prod = state.inputs.production * FACTORS.production;
+        const total = e + fuel + t + prod;
+        return { electricity: e, fuel, diesel: d, petrol: p, transport: t, production: prod, total };
+      }
+
+      function computeSimulation(em) {
+        const savedElec = em.electricity * (state.sliders.electricity / 100);
+        const savedFuel = em.fuel * (state.sliders.fuel / 100);
+        const savedTransport = em.transport * (state.sliders.transport / 100);
+        const totalSaved = savedElec + savedFuel + savedTransport;
+        const newTotal = Math.max(0, em.total - totalSaved);
+        const pctSaved = em.total > 0 ? (totalSaved / em.total) * 100 : 0;
+        return { savedElec, savedFuel, savedTransport, totalSaved, newTotal, pctSaved };
+      }
+
+      function generateRecommendations(em) {
+        const recs = [
+          {
+            id: 'led',
+            title: 'Replace Conventional Lights with LED Lighting',
+            reduction: Math.round(em.electricity * 0.08),
+            difficulty: 'Easy',
+            cost: 'Low',
+            benefit: 'Cuts lighting electricity load immediately with <12 month payback.'
+          },
+          {
+            id: 'solar',
+            title: 'Shift to Renewable Electricity (Rooftop Solar / PPA)',
+            reduction: Math.round(em.electricity * 0.35),
+            difficulty: 'Hard',
+            cost: 'High',
+            benefit: 'Substantially lowers Scope 2 grid electricity emissions.'
+          },
+          {
+            id: 'machinery',
+            title: 'Improve Machinery & Compressor Energy Efficiency',
+            reduction: Math.round(em.electricity * 0.14),
+            difficulty: 'Medium',
+            cost: 'Medium',
+            benefit: 'Variable frequency drives reduce idle motor power draw.'
+          },
+          {
+            id: 'routes',
+            title: 'Optimise Freight & Transportation Routes',
+            reduction: Math.round(em.transport * 0.25),
+            difficulty: 'Easy',
+            cost: 'Low',
+            benefit: 'Consolidates dispatch loads and cuts empty-return kilometres.'
+          },
+          {
+            id: 'fuel',
+            title: 'Reduce Unnecessary Generator & Boiler Fuel Burn',
+            reduction: Math.round(em.fuel * 0.20),
+            difficulty: 'Medium',
+            cost: 'Low',
+            benefit: 'Scheduled burner tuning and idle-shutdown controls save diesel.'
+          },
+          {
+            id: 'waste',
+            title: 'Improve Production Processes to Minimise Scrap',
+            reduction: Math.round(em.production * 0.30),
+            difficulty: 'Medium',
+            cost: 'Medium',
+            benefit: 'Reduces rework energy and material waste per manufactured unit.'
+          }
+        ];
+        return recs;
+      }
+
+      function updateSustainabilityScore(em, sim) {
+        const statuses = Object.values(state.actionStatuses);
+        const completedCount = statuses.filter(s => s === 'Completed').length;
+        const inProgressCount = statuses.filter(s => s === 'In Progress').length;
+        const actionPoints = completedCount * 6 + inProgressCount * 3; // max 36
+        const simPoints = Math.min(24, Math.round(sim.pctSaved * 0.9));
+        const intensity = state.inputs.production > 0 ? em.total / state.inputs.production : 3.0;
+        const intensityPoints = Math.max(10, Math.min(40, Math.round(45 - intensity * 8)));
+        const score = Math.max(15, Math.min(100, intensityPoints + actionPoints + simPoints));
+
+        document.getElementById('sustainabilityScoreValue').textContent = score;
+        document.getElementById('sustainabilityScoreBar').style.width = score + '%';
+
+        let tier = 'Early Stage';
+        if (score >= 75) tier = 'Leader';
+        else if (score >= 55) tier = 'Transitioning';
+        document.getElementById('sustainabilityScoreTier').textContent = tier;
+
+        const unitText = state.inputs.production > 0 ? (em.total / state.inputs.production).toFixed(2) + ' kg CO₂e/unit' : 'N/A';
+        document.getElementById('sustainabilityScoreExplain').textContent =
+          `Derived from emission intensity (${unitText}), ${completedCount} completed & ${inProgressCount} in-progress actions, and ${sim.pctSaved.toFixed(1)}% simulated reduction.`;
+      }
+
+      function renderHotspots(em) {
+        const sources = [
+          { key: 'electricity', label: 'Electricity', value: em.electricity, color: '#2C1E16' },
+          { key: 'fuel', label: 'Fuel (Diesel & Petrol)', value: em.fuel, color: '#9A5B25' },
+          { key: 'transport', label: 'Transportation', value: em.transport, color: '#A16207' },
+          { key: 'production', label: 'Production Process', value: em.production, color: '#7C4D2B' }
+        ].sort((a, b) => b.value - a.value);
+
+        const top = sources[0];
+        const topPct = em.total > 0 ? ((top.value / em.total) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('hotspotInsightTitle').textContent = `${top.label} is your biggest emission hotspot.`;
+        document.getElementById('hotspotInsightDetail').textContent =
+          `Accounts for ${fmt(top.value)} kg CO₂e (${topPct}% of total monthly emissions). Focusing reductions here delivers the largest impact.`;
+        document.getElementById('donutCenterPct').textContent = topPct + '%';
+        document.getElementById('donutCenterLabel').textContent = top.label.split(' ')[0];
+
+        // Donut SVG
+        const radius = 68;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+        const segGroup = document.getElementById('hotspotDonutSegments');
+        segGroup.innerHTML = '';
+
+        sources.forEach((s) => {
+          const frac = em.total > 0 ? s.value / em.total : 0;
+          const dash = frac * circumference;
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', '90');
+          circle.setAttribute('cy', '90');
+          circle.setAttribute('r', String(radius));
+          circle.setAttribute('fill', 'none');
+          circle.setAttribute('stroke', s.color);
+          circle.setAttribute('stroke-width', '22');
+          circle.setAttribute('stroke-dasharray', `${dash} ${circumference - dash}`);
+          circle.setAttribute('stroke-dashoffset', String(-offset));
+          segGroup.appendChild(circle);
+          offset += dash;
+        });
+
+        // Horizontal Bars
+        const barsContainer = document.getElementById('hotspotBarsContainer');
+        barsContainer.innerHTML = sources.map((s) => {
+          const pct = em.total > 0 ? (s.value / em.total) * 100 : 0;
+          return `
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-light-on-surface flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: ${s.color};"></span>
+                  ${s.label}
+                </span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">${fmt(s.value)} kg (${pct.toFixed(1)}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-chart-update" style="width: ${pct.toFixed(1)}%; background-color: ${s.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return { top, topPct, sources };
+      }
+
+      function renderSimulator(em, sim) {
+        document.getElementById('sliderElectricityVal').textContent = state.sliders.electricity + '%';
+        document.getElementById('sliderFuelVal').textContent = state.sliders.fuel + '%';
+        document.getElementById('sliderTransportVal').textContent = state.sliders.transport + '%';
+
+        document.getElementById('sliderElectricitySaved').textContent = `-${fmt(sim.savedElec)} kg CO₂e/mo`;
+        document.getElementById('sliderFuelSaved').textContent = `-${fmt(sim.savedFuel)} kg CO₂e/mo`;
+        document.getElementById('sliderTransportSaved').textContent = `-${fmt(sim.savedTransport)} kg CO₂e/mo`;
+
+        document.getElementById('whatIfPromptText').textContent =
+          `What happens if your factory reduces electricity consumption by ${state.sliders.electricity}%?`;
+
+        document.getElementById('simCurrentTotal').textContent = `${fmt(em.total)} kg`;
+        document.getElementById('simNewTotal').textContent = `${fmt(sim.newTotal)} kg`;
+        document.getElementById('simSavedTotal').textContent = `${fmt(sim.totalSaved)} kg`;
+        document.getElementById('simSavedPct').textContent = `${sim.pctSaved.toFixed(1)}%`;
+
+        const rows = [
+          { label: 'Total Footprint', cur: em.total, prop: sim.newTotal },
+          { label: 'Electricity', cur: em.electricity, prop: em.electricity - sim.savedElec },
+          { label: 'Fuel', cur: em.fuel, prop: em.fuel - sim.savedFuel },
+          { label: 'Transport', cur: em.transport, prop: em.transport - sim.savedTransport }
+        ];
+        const maxVal = Math.max(1, em.total);
+
+        document.getElementById('simComparisonChart').innerHTML = rows.map(r => {
+          const curW = (r.cur / maxVal) * 100;
+          const propW = (r.prop / maxVal) * 100;
+          return `
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm text-light-on-surface-variant">
+                <span>${r.label}</span>
+                <span class="font-mono tabular-nums">${fmt(r.cur)} kg → ${fmt(r.prop)} kg</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary transition-all duration-chart-update" style="width: ${curW.toFixed(1)}%;"></div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-emerald-accent transition-all duration-chart-update" style="width: ${propW.toFixed(1)}%;"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPlanner(em) {
+        let recs = generateRecommendations(em);
+
+        if (state.plannerFilter === 'low-cost') {
+          recs = recs.filter(r => r.cost === 'Low');
+        } else if (state.plannerFilter === 'quick-wins') {
+          recs = recs.filter(r => r.difficulty === 'Easy');
+        } else if (state.plannerFilter === 'max-reduction') {
+          recs = [...recs].sort((a, b) => b.reduction - a.reduction);
+        }
+
+        const allStatuses = Object.values(state.actionStatuses);
+        const completed = allStatuses.filter(s => s === 'Completed').length;
+        const inProgress = allStatuses.filter(s => s === 'In Progress').length;
+        const notStarted = allStatuses.filter(s => s === 'Not Started').length;
+        const progressPct = Math.round(((completed + inProgress * 0.5) / allStatuses.length) * 100);
+
+        document.getElementById('trackerSummaryText').textContent =
+          `${completed} Completed · ${inProgress} In Progress · ${notStarted} Not Started (${progressPct}% Progress)`;
+        document.getElementById('trackerProgressBar').style.width = `${progressPct}%`;
+
+        document.getElementById('plannerCardsGrid').innerHTML = recs.map(r => {
+          const status = state.actionStatuses[r.id] || 'Not Started';
+          const costBadge = r.cost === 'Low' ? 'bg-light-secondary-container text-light-on-secondary-container'
+            : r.cost === 'Medium' ? 'bg-warning-container text-on-warning-container'
+            : 'bg-light-error-container text-light-on-error-container';
+          return `
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h3 class="font-title text-title-md text-light-on-surface">${r.title}</h3>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${r.benefit}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-tint text-light-on-secondary-container font-mono text-mono-sm tabular-nums">-${fmt(r.reduction)} kg/mo</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">Difficulty: ${r.difficulty}</span>
+                <span class="px-2.5 py-0.5 rounded-full ${costBadge} font-label text-label-sm">Cost: ${r.cost}</span>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <label class="font-label text-label-sm text-light-on-surface-variant" for="status-${r.id}">Action Status</label>
+                <select id="status-${r.id}" data-action-id="${r.id}" class="action-status-select rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-1 font-label text-label-sm text-light-on-surface focus:border-emerald-accent focus:outline-none">
+                  <option value="Not Started" ${status === 'Not Started' ? 'selected' : ''}>Not Started</option>
+                  <option value="In Progress" ${status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                  <option value="Completed" ${status === 'Completed' ? 'selected' : ''}>Completed</option>
+                </select>
+              </footer>
+            </article>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.action-status-select').forEach(sel => {
+          sel.addEventListener('change', (ev) => {
+            const id = ev.target.getAttribute('data-action-id');
+            state.actionStatuses[id] = ev.target.value;
+            renderAll();
+          });
+        });
+      }
+
+      function renderFuturePredictor(em, sim) {
+        const months = state.horizonMonths;
+        const currentSeries = [];
+        const improveSeries = [];
+        const greenSeries = [];
+
+        const greenTarget = Math.max(em.total * 0.48, sim.newTotal * 0.68);
+        for (let m = 0; m <= months; m++) {
+          const frac = m / months;
+          currentSeries.push(em.total);
+          improveSeries.push(em.total - (em.total - sim.newTotal) * Math.pow(frac, 0.85));
+          greenSeries.push(em.total - (em.total - greenTarget) * Math.pow(frac, 0.9));
+        }
+
+        document.getElementById('futureCurrentEnd').textContent = `${fmt(currentSeries[months])} kg/mo`;
+        document.getElementById('futureImproveEnd').textContent = `${fmt(improveSeries[months])} kg/mo`;
+        document.getElementById('futureGreenEnd').textContent = `${fmt(greenSeries[months])} kg/mo`;
+
+        const svg = document.getElementById('futureLineChart');
+        const W = 840, H = 280, padL = 64, padR = 24, padT = 20, padB = 36;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+        const maxY = Math.max(100, em.total * 1.15);
+
+        const toX = (i) => padL + (i / months) * chartW;
+        const toY = (v) => padT + chartH - (v / maxY) * chartH;
+
+        const pathFor = (arr) => arr.map((v, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(v).toFixed(1)}`).join(' ');
+
+        let gridHtml = '';
+        for (let g = 0; g <= 4; g++) {
+          const val = (maxY / 4) * g;
+          const y = toY(val);
+          gridHtml += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#E5D7C6" stroke-width="1" />`;
+          gridHtml += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#5C493B" font-size="11" font-weight="600" font-family="Spline Sans Mono, monospace">${fmt(val)}</text>`;
+        }
+
+        let xLabels = '';
+        for (let m = 0; m <= months; m++) {
+          if (months === 12 && m % 2 !== 0) continue;
+          const x = toX(m);
+          xLabels += `<text x="${x}" y="${H - 10}" text-anchor="middle" fill="#5C493B" font-size="11" font-weight="600" font-family="Instrument Sans, sans-serif">M${m}</text>`;
+        }
+
+        const areaFor = (arr) => `${pathFor(arr)} L ${toX(months).toFixed(1)} ${toY(0).toFixed(1)} L ${toX(0).toFixed(1)} ${toY(0).toFixed(1)} Z`;
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="greenFutureArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7C4D2B" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#7C4D2B" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          ${gridHtml}
+          ${xLabels}
+          <path d="${areaFor(greenSeries)}" fill="url(#greenFutureArea)" />
+          <path d="${pathFor(currentSeries)}" fill="none" stroke="#826E5E" stroke-width="2.5" stroke-dasharray="6 4" />
+          <path d="${pathFor(improveSeries)}" fill="none" stroke="#9A5B25" stroke-width="3" />
+          <path d="${pathFor(greenSeries)}" fill="none" stroke="#7C4D2B" stroke-width="3.5" />
+          <circle cx="${toX(months)}" cy="${toY(currentSeries[months])}" r="4.5" fill="#826E5E" />
+          <circle cx="${toX(months)}" cy="${toY(improveSeries[months])}" r="4.5" fill="#9A5B25" />
+          <circle cx="${toX(months)}" cy="${toY(greenSeries[months])}" r="5" fill="#7C4D2B" />
+        `;
+      }
+
+      function renderAll() {
+        const em = computeEmissions();
+        const sim = computeSimulation(em);
+
+        const suffix = state.isDemo ? 'Demo data' : 'Entered data';
+        document.getElementById('dataModeBadge').querySelector('span').textContent = state.isDemo ? 'Demo Data' : 'Live Input';
+        document.getElementById('sidebarDemoBadge').textContent = state.isDemo ? 'Demo Data' : 'Live Input';
+        document.getElementById('kpiStatusTag').textContent = state.isDemo ? 'Demo Data Active' : 'Custom Facility Data';
+
+        document.getElementById('kpiTotalCo2').textContent = `${fmt(em.total)} kg`;
+        document.getElementById('kpiElectricity').textContent = `${fmt(state.inputs.electricity)} kWh`;
+        document.getElementById('kpiElectricityCo2').textContent = `${fmt(em.electricity)} kg CO₂e · ${suffix}`;
+        document.getElementById('kpiFuel').textContent = `${fmt(state.inputs.diesel + state.inputs.petrol)} L`;
+        document.getElementById('kpiFuelCo2').textContent = `${fmt(em.fuel)} kg CO₂e · ${suffix}`;
+        document.getElementById('kpiTransportCo2').textContent = `${fmt(em.transport)} kg`;
+        document.getElementById('kpiTransportDist').textContent = `${fmt(state.inputs.transport)} km · ${suffix}`;
+        document.getElementById('kpiReductionPotential').textContent = `-${fmt(sim.totalSaved)} kg`;
+        document.getElementById('kpiReductionPct').textContent = `${sim.pctSaved.toFixed(1)}% simulated savings`;
+
+        const intensity = state.inputs.production > 0 ? (em.total / state.inputs.production).toFixed(2) : '0.00';
+        document.getElementById('scannerIntensity').textContent = `${intensity} kg CO₂e / unit`;
+        document.getElementById('scannerResultTotal').textContent = `${fmt(em.total)} kg CO₂e / month`;
+
+        renderHotspots(em);
+        renderSimulator(em, sim);
+        renderPlanner(em);
+        renderFuturePredictor(em, sim);
+        updateSustainabilityScore(em, sim);
+      }
+
+      // Scanner Form Submit
+      document.getElementById('scannerForm').addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        state.isDemo = false;
+        state.inputs.electricity = Math.max(0, Number(document.getElementById('inputElectricity').value) || 0);
+        state.inputs.diesel = Math.max(0, Number(document.getElementById('inputDiesel').value) || 0);
+        state.inputs.petrol = Math.max(0, Number(document.getElementById('inputPetrol').value) || 0);
+        state.inputs.transport = Math.max(0, Number(document.getElementById('inputTransport').value) || 0);
+        state.inputs.production = Math.max(0, Number(document.getElementById('inputProduction').value) || 0);
+        renderAll();
+      });
+
+      // Reset Demo Values
+      document.getElementById('resetDemoBtn').addEventListener('click', () => {
+        state.isDemo = true;
+        state.inputs = { ...DEMO_DEFAULTS };
+        document.getElementById('inputElectricity').value = DEMO_DEFAULTS.electricity;
+        document.getElementById('inputDiesel').value = DEMO_DEFAULTS.diesel;
+        document.getElementById('inputPetrol').value = DEMO_DEFAULTS.petrol;
+        document.getElementById('inputTransport').value = DEMO_DEFAULTS.transport;
+        document.getElementById('inputProduction').value = DEMO_DEFAULTS.production;
+        renderAll();
+      });
+
+      // Sliders
+      ['Electricity', 'Fuel', 'Transport'].forEach((name) => {
+        document.getElementById(`slider${name}`).addEventListener('input', (ev) => {
+          state.sliders[name.toLowerCase()] = Number(ev.target.value);
+          renderAll();
+        });
+      });
+
+      // Planner Filters
+      document.querySelectorAll('.planner-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.plannerFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.planner-filter-btn').forEach((b) => {
+            b.className = 'planner-filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change';
+          });
+          btn.className = 'planner-filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change';
+          renderAll();
+        });
+      });
+
+      // Horizon Toggle
+      document.getElementById('horizon6Btn').addEventListener('click', () => {
+        state.horizonMonths = 6;
+        document.getElementById('horizon6Btn').className = 'px-3 py-1 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm';
+        document.getElementById('horizon12Btn').className = 'px-3 py-1 rounded text-light-on-surface-variant font-label text-label-md';
+        renderAll();
+      });
+      document.getElementById('horizon12Btn').addEventListener('click', () => {
+        state.horizonMonths = 12;
+        document.getElementById('horizon12Btn').className = 'px-3 py-1 rounded bg-light-surface-container-lowest text-light-on-surface font-label text-label-md shadow-sm';
+        document.getElementById('horizon6Btn').className = 'px-3 py-1 rounded text-light-on-surface-variant font-label text-label-md';
+        renderAll();
+      });
+
+      // Report Modal
+      function openReportModal() {
+        const em = computeEmissions();
+        const sim = computeSimulation(em);
+        const recs = generateRecommendations(em).slice(0, 4);
+        const hotspot = [
+          { label: 'Electricity', val: em.electricity },
+          { label: 'Fuel', val: em.fuel },
+          { label: 'Transportation', val: em.transport },
+          { label: 'Production', val: em.production }
+        ].sort((a, b) => b.val - a.val)[0];
+
+        document.getElementById('reportModalBody').innerHTML = `
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md border border-light-outline-variant flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Facility &amp; Mode</span>
+            <span class="font-title text-title-lg text-light-on-surface">${state.facilityName} (${state.isDemo ? 'Demo Data' : 'Custom Input'})</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="rounded-md border border-light-outline-variant p-gutter-md">
+              <span class="font-label text-label-sm text-light-on-surface-variant block">Total Estimated Emissions</span>
+              <span class="font-headline text-headline-md text-light-on-surface tabular-nums">${fmt(em.total)} kg CO₂e/mo</span>
+            </div>
+            <div class="rounded-md border border-emerald-border bg-emerald-tint p-gutter-md">
+              <span class="font-label text-label-sm text-light-on-secondary-container block">Simulated Reduction</span>
+              <span class="font-headline text-headline-md text-light-on-secondary-container tabular-nums">-${fmt(sim.totalSaved)} kg (${sim.pctSaved.toFixed(1)}%)</span>
+            </div>
+          </div>
+          <div class="rounded-md border border-light-outline-variant p-gutter-md">
+            <span class="font-title text-title-md text-light-on-surface block mb-1">Primary Emission Hotspot</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant">${hotspot.label}: ${fmt(hotspot.val)} kg CO₂e/mo (${em.total > 0 ? ((hotspot.val / em.total) * 100).toFixed(1) : 0}% of total)</p>
+          </div>
+          <div class="rounded-md border border-light-outline-variant p-gutter-md">
+            <span class="font-title text-title-md text-light-on-surface block mb-2">Priority Recommended Actions</span>
+            <ul class="flex flex-col gap-1 font-body text-body-sm text-light-on-surface-variant">
+              ${recs.map(r => `<li>• ${r.title} (-${fmt(r.reduction)} kg/mo · ${state.actionStatuses[r.id]})</li>`).join('')}
+            </ul>
+          </div>
+        `;
+        document.getElementById('reportModal').classList.remove('hidden');
+      }
+
+      document.getElementById('openReportModalBtn').addEventListener('click', openReportModal);
+      document.getElementById('navReportsBtn').addEventListener('click', openReportModal);
+      document.getElementById('closeReportModalBtn').addEventListener('click', () => {
+        document.getElementById('reportModal').classList.add('hidden');
+      });
+
+      document.getElementById('copyReportBtn').addEventListener('click', () => {
+        const em = computeEmissions();
+        const sim = computeSimulation(em);
+        const text = `CarbonIQ Report - ${state.facilityName}\nTotal Emissions: ${fmt(em.total)} kg CO2e/mo\nSimulated Reduction: -${fmt(sim.totalSaved)} kg CO2e/mo (${sim.pctSaved.toFixed(1)}%)`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        document.getElementById('copyReportBtnLabel').textContent = 'Copied to Clipboard';
+        setTimeout(() => {
+          document.getElementById('copyReportBtnLabel').textContent = 'Copy Report Summary';
+        }, 2000);
+      });
+
+      // Settings Modal
+      document.getElementById('navSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.remove('hidden');
+      });
+      document.getElementById('closeSettingsModalBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
+      document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+        const val = document.getElementById('settingsFacilityInput').value.trim();
+        if (val) {
+          state.facilityName = val;
+          document.getElementById('facilityNameDisplay').textContent = val;
+          document.getElementById('headerFacilityLabel').textContent = val;
+        }
+        document.getElementById('settingsModal').classList.add('hidden');
+      });
+
+      // Mobile Drawer Toggle
+      const sidebar = document.getElementById('sidebarNav');
+      const backdrop = document.getElementById('mobileBackdrop');
+      function openDrawer() {
+        sidebar.classList.remove('hidden');
+        sidebar.classList.add('flex');
+        backdrop.classList.remove('hidden');
+      }
+      function closeDrawer() {
+        sidebar.classList.add('hidden');
+        sidebar.classList.remove('flex');
+        backdrop.classList.add('hidden');
+      }
+      document.getElementById('mobileMenuBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeMobileMenuBtn').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
