@@ -86,3 +86,4 @@ Project Name:CarbonIQ – Industrial Carbon Reduction & Decision Simulator
 
 🌍 CarbonIQ
 Building a Greener Industrial Future.
+“Measure the Impact. Simulate the Change. Engineer a Greener Future.”
