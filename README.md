@@ -1,89 +1,92 @@
-# 🌱 CarbonIQ – Industrial Carbon Reduction & Decision Simulator
+# CarbonIQ – Industrial Carbon Reduction & Decision Simulator
 
-### Measure. Analyze. Reduce. Sustain.
+## 1. About the Project
 
-1. About the Project
+CarbonIQ is an industrial carbon management platform designed to help industries understand, monitor, and reduce their carbon emissions. It provides a simple way to track carbon footprints and explore practical ways to make industrial operations more sustainable.
 
-CarbonIQ is an interactive, web-based industrial carbon footprint analysis and decision-support platform. It helps industries understand their carbon emissions, identify major emission sources, and explore opportunities to reduce their environmental impact.
+## 2. Problem Statement
 
-2. Problem Statement
+Industries contribute significantly to carbon emissions through electricity consumption, fuel usage, transportation, and production activities. Many industries find it difficult to identify their major sources of emissions and understand how to reduce them.
 
-Industrial activities contribute significantly to greenhouse gas emissions through electricity consumption, fuel usage, transportation, and manufacturing processes.
+CarbonIQ aims to make carbon tracking and reduction planning easier through a simple and interactive platform.
 
-Many industries lack accessible tools to analyze their carbon footprint and make informed sustainability decisions.
+## 3. Proposed Solution
 
-3. Proposed Solution
+CarbonIQ provides a platform where users can calculate estimated carbon emissions, identify emission hotspots, simulate possible reductions, and receive suggestions for sustainable actions.
 
-CarbonIQ provides a digital platform for industrial carbon analysis and sustainability planning. It allows users to enter activity data, estimate emissions, identify emission hotspots, simulate reduction strategies, and explore practical recommendations.
+It helps users understand their environmental impact and make better decisions to reduce carbon emissions.
 
-4. Key Features
+## 4. Features
 
-- **Carbon Scanner:** Calculates estimated industrial carbon emissions.
-- **Emission Hotspot Analysis:** Identifies major sources of emissions.
-- **What-If Simulator:** Simulates potential emission reductions.
-- **Smart Reduction Planner:** Provides sustainability recommendations.
-- **Green Action Tracker:** Tracks sustainability activities and progress.
-- **Carbon Future Predictor:** Compares future emission scenarios.
-- **Executive Carbon Report:** Generates a summary of carbon analysis and reduction opportunities.
+- **Carbon Footprint Scanner:** Calculates estimated carbon emissions based on industrial activity.
+- **Emission Hotspot Detector:** Identifies the major sources of carbon emissions.
+- **What-If Carbon Simulator:** Allows users to explore how changing activities can affect emissions.
+- **Smart Carbon Reduction Planner:** Provides suggestions to help reduce carbon emissions.
+- **Green Action Tracker:** Helps track the progress of sustainability actions.
+- **Carbon Future Predictor:** Displays estimated future emissions based on the selected scenario.
+- **Sustainability Score:** Shows an overall sustainability score based on the platform's calculations.
+- **Carbon Report Generator:** Generates a summary of carbon emissions and possible reductions.
+- **Facility Settings:** Allows users to manage facility-related information.
 
- 5. Technology Stack
+## 5. Tech Stack
 
-- HTML5 – Application structure
-- Tailwind CSS – Styling and responsive design
-- JavaScript – Calculations and interactive functionality
-- SVG – Data visualizations
-- Google Fonts – Typography
-- Material Symbols – Icons
-- GitHub – Version control and source code hosting
-- Vercel – Web application deployment
+- HTML
+- CSS
+- JavaScript
+- Tailwind CSS
 
-6. How to Run the Project
+## 6. How to Run
 
-Step 1: Clone the repository.
+1. Download or clone the project repository.
+2. Open the project folder.
+3. Locate the `index.html` file.
+4. Open the file in a web browser.
+5. The CarbonIQ dashboard will be displayed and ready to use.
 
-```bash
-git clone https://github.com/vaishali152007-svg/CarbonIQ-industrial-simulator.git
-```
+## 7. Expected Impact
 
-Step 2: Open the downloaded project folder.
+CarbonIQ aims to create awareness about industrial carbon emissions and encourage industries to adopt more sustainable practices. It helps users identify emission sources, understand possible reductions, and take steps towards environmentally responsible operations.
 
-Step 3: Open `index.html` in your web browser.
+## 8. Testing Instructions
 
-An internet connection is required for externally hosted libraries and resources.
+CarbonIQ can be tested manually by following these steps:
 
-7. Expected Impact
+1. **Application Loading:** Open the live demo link and check whether the website loads properly.
+2. **Carbon Footprint Scanner:** Enter the required industrial activity details and check whether the carbon emissions are calculated.
+3. **Emission Hotspot Detector:** Check whether the platform identifies the activities that contribute the most to carbon emissions.
+4. **What-If Carbon Simulator:** Change the input values and verify whether the estimated emissions update.
+5. **Smart Carbon Reduction Planner:** Check whether the platform provides suggestions to reduce carbon emissions.
+6. **Green Action Tracker:** Update the status of green actions and check whether the progress is displayed correctly.
+7. **Carbon Future Predictor:** Check whether the platform displays future emission estimates.
+8. **Sustainability Score:** Verify whether the sustainability score is displayed.
+9. **Carbon Report Generator:** Generate a carbon report and check whether the report information is displayed correctly.
+10. **Responsive Design:** Open the website on different screen sizes and check whether the layout works properly.
 
-- Increases awareness of industrial carbon emissions.
-- Helps identify major emission sources.
-- Encourages informed sustainability decisions.
-- Supports exploration of carbon-reduction strategies.
-- Promotes environmentally responsible industrial practices.
+**Testing Note:** These are manual testing steps for checking the main features of CarbonIQ. Automated testing has not been implemented yet.
 
-8. Future Scope
+## 9. Future Scope
 
-- Integration of verified regional emission-factor datasets.
-- Downloadable PDF and CSV reports.
-- Advanced industrial carbon analytics.
-- Improved sustainability recommendations.
-- Integration with real-time industrial monitoring systems.
+- Integration of AI-based carbon reduction recommendations.
+- Improved emission calculations using verified emission factors.
+- Storage of historical data to track emission changes over time.
+- Downloadable carbon reports.
+- More advanced emission forecasting.
+- Comparison of industrial sustainability performance.
 
- 9. Live Demo
+## 10. Live Demo
 
-Live Website: Add your Vercel deployment URL here.
+https://carboniq-industrial-simulator.vercel.app
 
-GitHub Repository:
+## 11. GitHub Repository
+
 https://github.com/vaishali152007-svg/CarbonIQ-industrial-simulator
 
-10. Hackathon Details
+## 12. Hackathon Details
 
-Challenge:Campus & Industries – Build Smarter Ecosystems
+**Project Name:** CarbonIQ – Industrial Carbon Reduction & Decision Simulator
 
-Selected Domain: Industrial / Business Environment
+**Event:** PromptWars
 
-Project Name:CarbonIQ – Industrial Carbon Reduction & Decision Simulator
+**In Association With:** Hack2Skill and NMIET
 
----
-
-🌍 CarbonIQ
-Building a Greener Industrial Future.
-“Measure the Impact. Simulate the Change. Engineer a Greener Future.”
+BUILD A GREENER INDUSTRIAL FUTURE.
