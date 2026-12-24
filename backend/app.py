@@ -12,8 +12,8 @@ app = FastAPI(title="CarbonIQ AI Backend")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["https://carboniq-industrial-simulator.vercel.app"],
+allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
