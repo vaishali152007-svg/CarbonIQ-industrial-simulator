@@ -1,92 +1,207 @@
-# CarbonIQ – Industrial Carbon Reduction & Decision Simulator
+# CarbonIQ – Industrial Carbon Reduction & Decision Simulator 🌱
 
-## 1. About the Project
+**An AI-powered industrial sustainability platform for carbon footprint analysis, emission monitoring, and intelligent carbon reduction planning.**
 
-CarbonIQ is an industrial carbon management platform designed to help industries understand, monitor, and reduce their carbon emissions. It provides a simple way to track carbon footprints and explore practical ways to make industrial operations more sustainable.
+## 🌍 About the Project
 
-## 2. Problem Statement
+CarbonIQ is a web-based industrial sustainability platform designed to help manufacturing facilities understand, monitor, and reduce their carbon emissions.
 
-Industries contribute significantly to carbon emissions through electricity consumption, fuel usage, transportation, and production activities. Many industries find it difficult to identify their major sources of emissions and understand how to reduce them.
+The platform combines carbon footprint calculations, emission hotspot identification, what-if simulations, future emission projections, and Machine Learning-based energy load classification.
 
-CarbonIQ aims to make carbon tracking and reduction planning easier through a simple and interactive platform.
+The latest update integrates a **Random Forest Machine Learning model** to predict industrial electricity load categories using energy consumption parameters.
 
-## 3. Proposed Solution
+## 🚀 Key Features
 
-CarbonIQ provides a platform where users can calculate estimated carbon emissions, identify emission hotspots, simulate possible reductions, and receive suggestions for sustainable actions.
+### 1. Carbon Footprint Scanner
+- Calculates monthly carbon footprint.
+- Displays total CO₂ equivalent emissions.
+- Generates a sustainability score.
 
-It helps users understand their environmental impact and make better decisions to reduce carbon emissions.
+### 2. Emission Hotspot Detection
+- Identifies major sources of carbon emissions.
+- Highlights high-impact emission areas.
+- Helps prioritize reduction opportunities.
 
-## 4. Features
+### 3. What-If Carbon Simulator
+- Simulates different carbon reduction strategies.
+- Allows users to explore electricity reduction scenarios.
+- Estimates potential emission savings.
 
-- **Carbon Footprint Scanner:** Calculates estimated carbon emissions based on industrial activity.
-- **Emission Hotspot Detector:** Identifies the major sources of carbon emissions.
-- **What-If Carbon Simulator:** Allows users to explore how changing activities can affect emissions.
-- **Smart Carbon Reduction Planner:** Provides suggestions to help reduce carbon emissions.
-- **Green Action Tracker:** Helps track the progress of sustainability actions.
-- **Carbon Future Predictor:** Displays estimated future emissions based on the selected scenario.
-- **Sustainability Score:** Shows an overall sustainability score based on the platform's calculations.
-- **Carbon Report Generator:** Generates a summary of carbon emissions and possible reductions.
-- **Facility Settings:** Allows users to manage facility-related information.
+### 4. Smart Carbon Reduction Planner
+- Displays progress tracking based on user inputs.
+- Helps monitor sustainability improvement goals.
 
-## 5. Tech Stack
+### 5. Carbon Future Predictor
+- Compares Current Path, Improvement Path, and Green Future scenarios.
+- Displays illustrative future emission projections.
+- Helps visualize potential decarbonization pathways.
 
-- HTML
-- CSS
-- JavaScript
-- Tailwind CSS
+### 6. AI-Based Load Type Predictor 🧠
+- Uses a trained Random Forest Classification model.
+- Analyses industrial energy consumption parameters.
+- Predicts three load categories:
+  - Light_Load
+  - Medium_Load
+  - Maximum_Load
+- Connects the frontend to the ML model through a FastAPI backend.
 
-## 6. How to Run
+### 7. Executive Carbon Report
+- Displays facility sustainability information.
+- Highlights primary emission hotspots.
+- Shows simulated reduction targets.
+- Supports presentation view and copying report summaries.
 
-1. Download or clone the project repository.
-2. Open the project folder.
-3. Locate the `index.html` file.
-4. Open the file in a web browser.
-5. The CarbonIQ dashboard will be displayed and ready to use.
+## 🤖 Machine Learning Integration
 
-## 7. Expected Impact
+The AI component uses the **Random Forest Classifier** trained on the UCI Steel Industry Energy Consumption dataset.
 
-CarbonIQ aims to create awareness about industrial carbon emissions and encourage industries to adopt more sustainable practices. It helps users identify emission sources, understand possible reductions, and take steps towards environmentally responsible operations.
+**Model Details:**
+- Algorithm: Random Forest Classifier
+- Dataset: UCI Steel Industry Energy Consumption Dataset
+- Problem Type: Multi-class Classification
+- Test Accuracy: 91.2%
+- Prediction Classes: Light_Load, Medium_Load, Maximum_Load
 
-## 8. Testing Instructions
+The reported accuracy represents performance on the held-out test dataset and does not guarantee the same accuracy on real-world industrial data.
 
-CarbonIQ can be tested manually by following these steps:
+## 🛠️ Technology Stack
 
-1. **Application Loading:** Open the live demo link and check whether the website loads properly.
-2. **Carbon Footprint Scanner:** Enter the required industrial activity details and check whether the carbon emissions are calculated.
-3. **Emission Hotspot Detector:** Check whether the platform identifies the activities that contribute the most to carbon emissions.
-4. **What-If Carbon Simulator:** Change the input values and verify whether the estimated emissions update.
-5. **Smart Carbon Reduction Planner:** Check whether the platform provides suggestions to reduce carbon emissions.
-6. **Green Action Tracker:** Update the status of green actions and check whether the progress is displayed correctly.
-7. **Carbon Future Predictor:** Check whether the platform displays future emission estimates.
-8. **Sustainability Score:** Verify whether the sustainability score is displayed.
-9. **Carbon Report Generator:** Generate a carbon report and check whether the report information is displayed correctly.
-10. **Responsive Design:** Open the website on different screen sizes and check whether the layout works properly.
+| Component | Technologies |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| Machine Learning | Python, Scikit-learn |
+| Data Processing | Pandas |
+| Model Storage | Joblib |
+| Backend | FastAPI |
+| API Server | Uvicorn |
+| Data Visualization / ML Workflow | Orange Data Mining |
+| Version Control | Git, GitHub |
+| Frontend Hosting | Vercel |
+| Backend Hosting | Render |
 
-**Testing Note:** These are manual testing steps for checking the main features of CarbonIQ. Automated testing has not been implemented yet.
+## 🏗️ System Architecture
 
-## 9. Future Scope
+1. User enters industrial energy consumption data through the CarbonIQ interface.
+2. JavaScript sends prediction requests to the FastAPI backend.
+3. FastAPI processes the input parameters.
+4. The trained Random Forest model predicts the energy load category.
+5. The prediction is returned to the frontend.
+6. CarbonIQ displays the predicted result.
 
-- Integration of AI-based carbon reduction recommendations.
-- Improved emission calculations using verified emission factors.
-- Storage of historical data to track emission changes over time.
-- Downloadable carbon reports.
-- More advanced emission forecasting.
-- Comparison of industrial sustainability performance.
+## 📂 Project Structure
 
-## 10. Live Demo
+```text
+CarbonIQ-industrial-simulator/
+│
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+│
+└── backend/
+    ├── app.py
+    ├── train_model.py
+    ├── requirements.txt
+    ├── Steel_industry_data.csv
+    └── carboniq_model.joblib
+```
+
+## ⚙️ Running the Project Locally
+
+### Prerequisites
+- Python
+- Visual Studio Code
+- Git
+- A web browser
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/vaishali152007-svg/CarbonIQ-industrial-simulator.git
+```
+
+### Step 2: Open the project folder
+
+```bash
+cd CarbonIQ-industrial-simulator
+```
+
+### Step 3: Install backend dependencies
+
+```bash
+py -m pip install -r backend/requirements.txt
+```
+
+### Step 4: Start the FastAPI backend
+
+```bash
+py -m uvicorn backend.app:app --reload
+```
+
+### Step 5: Open the frontend
+
+Open `index.html` using the VS Code Live Server extension.
+
+The API documentation can be accessed at:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## 🌐 Live Deployment
+
+**Frontend (Vercel):**
 
 https://carboniq-industrial-simulator.vercel.app
 
-## 11. GitHub Repository
+**Backend (Render):**
 
-https://github.com/vaishali152007-svg/CarbonIQ-industrial-simulator
+https://carboniq-industrial-simulator.onrender.com
 
-## 12. Hackathon Details
+**API Documentation:**
+
+https://carboniq-industrial-simulator.onrender.com/docs
+
+## 🧪 Testing & Validation
+
+The integrated AI Predictor has been tested with different input combinations.
+
+Observed prediction categories:
+- Light_Load
+- Medium_Load
+- Maximum_Load
+
+The live website has also been tested to verify communication between the Vercel frontend and Render backend.
+
+## 🌱 Project Impact
+
+CarbonIQ aims to support industrial sustainability by:
+
+- Improving awareness of industrial energy consumption.
+- Identifying major carbon emission sources.
+- Supporting data-driven energy management.
+- Exploring potential carbon reduction strategies.
+- Using Machine Learning for industrial energy load classification.
+
+## 🔮 Future Scope
+
+- Real-time industrial energy monitoring.
+- Integration with IoT-based energy sensors.
+- More advanced emission forecasting.
+- Historical prediction tracking.
+- Enhanced industrial sustainability analytics.
+- Integration with additional renewable energy datasets.
+
+## 👩‍💻 Project Information
 
 **Project Name:** CarbonIQ – Industrial Carbon Reduction & Decision Simulator
 
-**Event:** PromptWars
+**Domain:** Artificial Intelligence, Machine Learning & Sustainability
 
-**In Association With:** Hack2Skill and NMIET
+**Project Type:** Web-Based Software Application
 
-BUILD A GREENER INDUSTRIAL FUTURE.
+**Purpose:** To support industrial carbon footprint analysis and intelligent energy management.
+
+---
+
+*Built with the goal of making industrial sustainability smarter through Artificial Intelligence and Machine Learning.* 🌿
