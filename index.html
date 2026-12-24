@@ -825,6 +825,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
       </section>
 
+      
+<!-- CarbonIQ AI Load Type Predictor -->
+<section id="ai-load-predictor" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+  <div class="flex items-center gap-gutter-sm">
+    <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary shrink-0">
+      <span class="material-symbols-outlined" aria-hidden="true">psychology</span>
+    </span>
+    <div>
+      <h2 class="text-title-lg font-semibold">AI Load Type Predictor</h2>
+      <p class="text-sm text-light-on-surface-variant">Random Forest machine learning prediction</p>
+    </div>
+  </div>
+
+  <p class="text-sm text-light-on-surface-variant">
+    Enter industrial energy readings to predict the facility's load category.
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+    <label class="flex flex-col gap-1 text-sm">Energy Usage (kWh)
+      <input id="ai-usage" type="number" step="any" value="23.5" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">Lagging Reactive Power (kVarh)
+      <input id="ai-lagging-reactive" type="number" step="any" value="5.2" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">Leading Reactive Power (kVarh)
+      <input id="ai-leading-reactive" type="number" step="any" value="0.2" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">CO2 (tCO2)
+      <input id="ai-co2" type="number" step="any" value="0.01" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">Lagging Power Factor
+      <input id="ai-lagging-factor" type="number" step="any" value="96.5" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">Leading Power Factor
+      <input id="ai-leading-factor" type="number" step="any" value="98.2" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">NSM (seconds)
+      <input id="ai-nsm" type="number" step="1" value="36000" class="border rounded-md p-3 bg-white text-light-on-surface">
+    </label>
+    <label class="flex flex-col gap-1 text-sm">Week Status
+      <select id="ai-week" class="border rounded-md p-3 bg-white text-light-on-surface">
+        <option value="Weekday">Weekday</option>
+        <option value="Weekend">Weekend</option>
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-sm">Day of Week
+      <select id="ai-day" class="border rounded-md p-3 bg-white text-light-on-surface">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option>
+        <option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+      </select>
+    </label>
+  </div>
+
+  <button id="ai-predict-button" type="button" class="bg-light-primary text-light-on-primary rounded-md px-5 py-3 font-semibold">
+    Predict Load Type
+  </button>
+
+  <div id="ai-prediction-result" class="hidden rounded-md border p-4" aria-live="polite"></div>
+  <p class="text-xs text-light-on-surface-variant">Pre-filled values are illustrative demo inputs. Replace them with actual readings for a meaningful prediction.</p>
+</section>
+<!-- End CarbonIQ AI Load Type Predictor -->
+
       <!-- CarbonIQ Executive Carbon Report Section -->
       <section id="executive-report" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
         <div class="flex flex-wrap items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
@@ -1634,6 +1696,72 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       renderAll();
     })();
+
+// ==========================================
+// CarbonIQ AI Load Type Predictor
+// ==========================================
+
+document.getElementById("ai-predict-button").addEventListener("click", async function () {
+  const button = this;
+  const resultBox = document.getElementById("ai-prediction-result");
+
+  const numberValue = (id) => Number(document.getElementById(id).value);
+
+  const payload = {
+    Usage_kWh: numberValue("ai-usage"),
+    Lagging_Current_Reactive_Power_kVarh: numberValue("ai-lagging-reactive"),
+    Leading_Current_Reactive_Power_kVarh: numberValue("ai-leading-reactive"),
+    CO2_tCO2: numberValue("ai-co2"),
+    Lagging_Current_Power_Factor: numberValue("ai-lagging-factor"),
+    Leading_Current_Power_Factor: numberValue("ai-leading-factor"),
+    NSM: numberValue("ai-nsm"),
+    WeekStatus: document.getElementById("ai-week").value,
+    Day_of_week: document.getElementById("ai-day").value
+  };
+
+  if (Object.values(payload).some(value => value === "" || value === null || (typeof value === "number" && !Number.isFinite(value)))) {
+    resultBox.classList.remove("hidden");
+    resultBox.textContent = "Please enter valid values in all fields.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Predicting...";
+
+  resultBox.classList.remove("hidden");
+  resultBox.textContent = "Connecting to CarbonIQ AI model...";
+
+  try {
+    const response = await fetch(
+      "https://carboniq-industrial-simulator.onrender.com/predict-load-type",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("API request failed: " + response.status);
+    }
+
+    const data = await response.json();
+
+    resultBox.textContent =
+      "Predicted Load Type: " + data.predicted_load_type;
+
+  } catch (error) {
+    console.error("CarbonIQ AI Error:", error);
+    resultBox.textContent =
+      "Unable to get prediction. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Predict Load Type";
+  }
+});
+
   </script>
 
 
