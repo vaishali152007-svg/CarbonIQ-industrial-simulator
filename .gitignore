@@ -1,0 +1,8 @@
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+Steel_industry_data.csv
+*.pkcls
+backend/app backup.py
